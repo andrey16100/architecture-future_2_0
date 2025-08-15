@@ -1,0 +1,115 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/26.0.16 Chrome/132.0.6834.196 Electron/34.2.0 Safari/537.36" version="26.0.16">
+  <diagram name="Page-1" id="YRN0WnMYgHOlV0YsdTX_">
+    <mxGraphModel dx="2284" dy="877" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-1" value="Roadmap" style="shape=table;childLayout=tableLayout;startSize=20;collapsible=0;recursiveResize=0;expand=0;fontSize=16;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="-220" y="90" width="1253" height="593" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-2" value="Data Engineers" style="shape=tableRow;horizontal=0;swimlaneHead=0;swimlaneBody=0;top=0;left=0;strokeColor=#6c8ebf;bottom=0;right=0;dropTarget=0;fontStyle=0;fillColor=#dae8fc;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-1">
+          <mxGeometry y="20" width="1253" height="192" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-3" value="Q1" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-2">
+          <mxGeometry x="40" width="303" height="192" as="geometry">
+            <mxRectangle width="303" height="192" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-4" value="Разделение DWH на домены" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-3">
+          <mxGeometry y="62" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-5" value="Q2" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-2">
+          <mxGeometry x="343" width="304" height="192" as="geometry">
+            <mxRectangle width="304" height="192" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-28" value="Переход на Airflow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-5">
+          <mxGeometry x="-3" y="62" width="303" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-7" value="Q3" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-2">
+          <mxGeometry x="647" width="303" height="192" as="geometry">
+            <mxRectangle width="303" height="192" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-29" value="Устранение дублирование (DataHub + Iceberg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-7">
+          <mxGeometry x="3" y="62" width="297" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-10" value="Q4" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;strokeColor=inherit;connectable=0;fillColor=none;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-2">
+          <mxGeometry x="950" width="303" height="192" as="geometry">
+            <mxRectangle width="303" height="192" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-32" value="Миграция с SQL Server 2008" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-10">
+          <mxGeometry y="62" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-11" value="DevOps" style="shape=tableRow;horizontal=0;swimlaneHead=0;swimlaneBody=0;top=0;left=0;strokeColor=#6c8ebf;bottom=0;right=0;dropTarget=0;fontStyle=0;fillColor=#dae8fc;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-1">
+          <mxGeometry y="212" width="1253" height="191" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-12" value="" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-11">
+          <mxGeometry x="40" width="303" height="191" as="geometry">
+            <mxRectangle width="303" height="191" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-15" value="" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-11">
+          <mxGeometry x="343" width="304" height="191" as="geometry">
+            <mxRectangle width="304" height="191" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-26" value="Внедрение портала самообслуживания" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-15">
+          <mxGeometry x="-163" y="63.5" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-30" value="Переход на Airflow" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-15">
+          <mxGeometry x="137" y="63.5" width="163" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-16" value="" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-11">
+          <mxGeometry x="647" width="303" height="191" as="geometry">
+            <mxRectangle width="303" height="191" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-27" value="Переход с Camel на Kafka" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-16">
+          <mxGeometry x="3" y="63.5" width="204" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-31" value="Устранение дублирование (DataHub + Iceberg)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-16">
+          <mxGeometry x="213" y="63.5" width="87" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-17" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-11">
+          <mxGeometry x="950" width="303" height="191" as="geometry">
+            <mxRectangle width="303" height="191" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-33" value="Миграция с SQL Server 2008" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-17">
+          <mxGeometry x="3" y="63.5" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-19" value="Разработка" style="shape=tableRow;horizontal=0;swimlaneHead=0;swimlaneBody=0;top=0;left=0;strokeColor=#6c8ebf;bottom=0;right=0;dropTarget=0;fontStyle=0;fillColor=#dae8fc;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;startSize=40;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-1">
+          <mxGeometry y="403" width="1253" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-20" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-19">
+          <mxGeometry x="40" width="303" height="190" as="geometry">
+            <mxRectangle width="303" height="190" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-24" value="Разделение DWH на домены" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-20">
+          <mxGeometry x="3" y="63.5" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-21" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-19">
+          <mxGeometry x="343" width="304" height="190" as="geometry">
+            <mxRectangle width="304" height="190" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-25" value="Внедрение портала самообслуживания" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-21">
+          <mxGeometry x="4" y="63.5" width="300" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-22" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-19">
+          <mxGeometry x="647" width="303" height="190" as="geometry">
+            <mxRectangle width="303" height="190" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rOt4-90A1MVEIv9z5QQF-23" style="swimlane;swimlaneHead=0;swimlaneBody=0;fontStyle=0;connectable=0;strokeColor=inherit;fillColor=none;startSize=0;collapsible=0;recursiveResize=0;expand=0;fontSize=16;" vertex="1" parent="rOt4-90A1MVEIv9z5QQF-19">
+          <mxGeometry x="950" width="303" height="190" as="geometry">
+            <mxRectangle width="303" height="190" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

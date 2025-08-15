@@ -1,0 +1,45 @@
+
+@startuml Будущее 2.0 - Data Flow Diagram
+!include <C4/C4_Context>
+
+title Data Flow Diagram (Key Streams) - Data Mesh Architecture
+
+System_Boundary(mesh_platform, "Data Mesh Платформа") {
+    System(portal, "Портал самообслуживания", "React", "Единый интерфейс для отчетов")
+    System(governance, "Каталог данных", "DataHub", "Метаданные, документация")
+    System(kafka, "Apache Kafka", "Брокер событий", "Синхронизация метаданных")
+}
+
+System(finance, "Финтех-домен", "PostgreSQL/GraphQL", "Счета, кредиты")
+System(clinics, "Клинический домен", "MongoDB/REST", "Персонал, инвентарь")
+System(ai, "ИИ-домен", "HDFS/gRPC", "Метаданные исследований")
+System(pharma, "Фармацевтический домен", "PostgreSQL/REST", "Лекарства, поставки")
+System(internal, "Внутренний домен", "Dremio/Iceberg", "Миграция DWH")
+
+portal -[hidden] governance
+portal -[hidden]--> kafka
+
+kafka -[hidden]--> finance
+kafka -[hidden]--> clinics
+kafka -[hidden]--> ai
+kafka -[hidden]--> pharma
+kafka -[hidden]--> internal
+
+portal --> governance : "(API)"
+portal --> finance : "Запрос финансовых отчетов (GraphQL)"
+portal --> clinics : "Запрос данных клиник (REST)"
+portal --> ai : "Запрос метаданных ИИ (gRPC)"
+portal --> pharma : "Запрос данных о лекарствах (REST)"
+portal --> internal : "Кросс-доменные запросы (SQL)"
+
+governance --> kafka : "События изменений (метаданные)"
+kafka --> finance : "Обновление каталога"
+kafka --> clinics : "Обновление каталога"
+kafka --> ai : "Обновление каталога"
+kafka --> pharma : "Обновление каталога"
+
+finance --> kafka : "События (новые транзакции)"
+clinics --> kafka : "События (изменения расписаний)"
+ai --> kafka : "События (новые датасеты)"
+
+@enduml

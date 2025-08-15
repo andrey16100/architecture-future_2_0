@@ -1,0 +1,76 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
+
+AddElementTag("domain", $shape=EightSidedShape(), $bgColor="#ff9e44")
+AddElementTag("platform", $bgColor="#5d8aa8", $fontColor="#ffffff")
+AddElementTag("storage", $shape=HexagonShape(), $bgColor="#7ebc59")
+AddElementTag("legacy", $bgColor="#cccccc", $fontColor="#707070")
+
+Person(operator, "Оператор клиники", "Создает отчеты по пациентам")
+Person(finance, "Аналитик", "Анализирует данные, строит отчеты")
+Person(admin, "Администратор", "Управляет доступом")
+
+
+System_Boundary(mesh_platform, "Data Mesh Платформа") {
+    Container(portal, "Портал самообслуживания", "React", "Единый доступ к данным всех доменов", $tags="platform")
+    Container(governance, "Каталог данных", "DataHub", "Поиск, документация, lineage", $tags="platform")
+    Container(infra, "Инфраструктура самообслуживания", "Airflow", "Оркестрация конвейеров", $tags="platform")
+    ContainerQueue(kafka, "Apache Kafka", "Брокер сообщений", "Обработка событий метаданных", $tags="platform")
+}
+
+
+' Доменные продукты данных
+ContainerDb(finance_domain, "Финтех-домен", "Golang/Java", "Данные счетов, кредитов, транзакций", $tags="domain") {
+    Container(finance_api, "Финансовый API", "GraphQL", "Доступ к финансовым данным")
+    ContainerDb(finance_db, "Хранилище", "PostgreSQL", "Операционные данные")
+}
+ContainerDb(clinics_domain, "Клинический домен", "Python/Java", "Персонал, инвентаризация, расписания", $tags="domain") {
+    Container(clinics_api, "Клинический API", "REST", "Доступ к данным клиник")
+    ContainerDb(clinics_db, "Хранилище", "MongoDB", "Данные клиник")
+}
+ContainerDb(ai_domain, "ИИ-домен", "Python", "Метаданные исследований (без мед.карт)", $tags="domain") {
+    Container(ai_api, "ИИ API", "gRPC", "Доступ к метаданным ИИ")
+    ContainerDb(ai_storage, "Хранилище", "HDFS", "Снимки (не для аналитики)")
+}
+ContainerDb(pharma_domain, "Фармацевтический домен", "Java", "Данные о лекарствах, поставках", $tags="domain") {
+    Container(pharma_api, "API фармацевтики", "REST", "Доступ к данным о лекарствах")
+    ContainerDb(pharma_storage, "Хранилище", "PostgreSQL", "Данные фарм домена")
+}
+
+ContainerDb(internal_domain, "Домен Внутренние сервисы", "", "Данные головного офиса/исторические данные", $tags="domain") {
+    Container(dremio, "Dremio Engine", "SQL-движок", "Обрабатывает гибридные запросы")
+    Container(legacy_dwh, "Унаследованный DWH", "MS SQL Server 2008", "Временное хранилище при миграции", $tags="legacy")
+    Container(iceberg, "Apache Iceberg", "Аналитические данные", "Логи, события")
+    Container(minio, "MinIO", "Хранилище", "S3-совместимое хранилище данных")
+}
+
+kafka -[hidden]--> internal_domain
+internal_domain -[hidden] finance_domain
+finance_domain -[hidden] ai_domain
+finance_domain -[hidden]--> clinics_domain
+ai_domain -[hidden]--> pharma_domain
+
+
+' Взаимодействия
+Rel(operator, portal, "Создает отчеты", "HTTPS")
+Rel(finance, portal, "Анализирует данные", "HTTPS")
+Rel(admin, portal, "Управление доступом", "HTTPS")
+
+Rel(portal, governance, "Поиск данных", "API")
+Rel(governance, kafka, "События", "TCP")
+Rel(governance, infra, "Метаданные", "API")
+
+Rel(mesh_platform, finance_domain, "Метаданные/События/Запрос данных/Загрузка данных", "API/Kafka/JDBC")
+Rel(mesh_platform, clinics_domain, "Метаданные/События/Запрос данных/Загрузка данных", "API/Kafka/JDBC")
+Rel(mesh_platform, ai_domain, "Метаданные/События/Запрос данных/Загрузка данных", "API/Kafka/JDBC")
+Rel(mesh_platform, pharma_domain, "Метаданные/События/Запрос данных/Загрузка данных", "API/Kafka/JDBC")
+Rel(mesh_platform, internal_domain, "Метаданные/События/Запрос данных/Загрузка данных", "API/Kafka/JDBC")
+
+Rel(dremio, legacy_dwh, "JDBC-драйвер")
+Rel(dremio, iceberg, "Чтение через Nessie")
+Rel(iceberg, minio, "Хранит данные")
+
+
+' Легенда
+SHOW_LEGEND()
+@enduml
